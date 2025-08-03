@@ -1244,97 +1244,107 @@ $('.tab_box > li > button').on('click', function () {
 });
 
 
-
 /**
- * 뉴스 슬라이더를 초기화하고 반응형에 따라 아이템 수를 조절합니다.
- * slick 슬라이더 대신 간단한 페이징 방식을 사용합니다.
- */
-/**
- * 뉴스 슬라이더를 초기화하고 반응형에 따라 아이템 수를 조절합니다.
- * slick 슬라이더 대신 간단한 페이징 방식을 사용합니다.
+ * 뉴스 슬라이더를 Swiper 라이브러리를 사용하여 초기화합니다.
+ * 한 줄에 3개씩 2줄로 총 6개의 슬라이드를 표시하고, 다음/이전 버튼으로 6개씩 페이지 단위로 이동합니다.
+ * 6개 이상일 때만 네비게이션이 표시됩니다.
  */
 function initNewsSlider() {
+  // 기존 Swiper 인스턴스들을 저장할 배열
+  if (!window.newsSwipers) {
+    window.newsSwipers = [];
+  }
+
+  // 기존 Swiper 인스턴스들 제거
+  window.newsSwipers.forEach(function(swiper) {
+    if (swiper && swiper.destroy) {
+      swiper.destroy(true, true);
+    }
+  });
+  window.newsSwipers = [];
+
   // 활성화된 탭 패널 내의 뉴스 슬라이더에 대해 반복합니다.
-  $('.tab_panel.active .news_slider').each(function() {
-    var $slider   = $(this);
-    var $items    = $slider.find('li');       // 슬라이드 아이템들
-    var numItems  = $items.length;            // 총 아이템 개수
-    var $controls = $('.news_controls');      // 슬라이더 컨트롤 요소
+  $('.tab_panel.active .news_slider.swiper').each(function() {
+    var $slider = $(this);
+    var $items = $slider.find('.swiper-slide');  // 슬라이드 아이템들
+    var numItems = $items.length;                // 총 아이템 개수
+    var $controls = $('.news_controls');         // 슬라이더 컨트롤 요소
 
-    // 반응형에 따른 itemsPerPage 설정
-    var itemsPerPage;
-    if (window.innerWidth >= 1281) {
-      // 1920px~1281px: 3개씩 2줄 = 6개
-      itemsPerPage = 6;
-    } else if (window.innerWidth >= 901) {
-      // 1280px~900px: 2개씩 2줄 = 4개
-      itemsPerPage = 4;
-    } else {
-      // 900px~320px: 1줄에 3개 = 3개
-      itemsPerPage = 3;
-    }
+    // 고정으로 6개씩 표시
+    var slidesPerView = 6;
 
-    // 기존 slick 슬라이더 해제 (만약 초기화되어 있다면)
-    if ($slider.hasClass('slick-initialized')) {
-      $slider.slick('unslick');
-    }
-
-    // 컨트롤 버튼 항상 보이기
-    $controls.find('.news_prev, .news_next').removeClass('disabled').show();
-
-    // 아이템 수가 페이지당 수 이하이면 슬라이더 비활성화
-    if (numItems <= itemsPerPage) {
+    // 아이템 수가 6개 이하이면 네비게이션 비활성화
+    if (numItems <= 6) {
       $controls.find('.news_prev, .news_next').addClass('disabled');
-      $slider.removeClass('news-slider-active');
       return;
     }
 
-    // 페이징 슬라이더 활성화
-    $slider.addClass('news-slider-active');
-    var currentPage = 0;                      
-    var totalPages  = Math.ceil(numItems / itemsPerPage);
+    // 네비게이션 활성화
+    $controls.find('.news_prev, .news_next').removeClass('disabled').show();
 
-    // 특정 페이지를 보여주고 버튼 상태 업데이트
-    function showPage(pageIndex) {
-      $items.hide();
-      var start = pageIndex * itemsPerPage;
-      var end   = start + itemsPerPage;
-      $items.slice(start, end).show();
+    // Swiper 초기화 - CSS Grid로 3x2 레이아웃, 6개 단위로 페이지 이동
+    var swiper = new Swiper($slider[0], {
+      slidesPerView: 'auto',
+      slidesPerGroup: 6,
+      spaceBetween: 0,  // CSS gap으로 처리
+      loop: false,
+      watchOverflow: true,
+      allowTouchMove: false,  // 터치로 슬라이드 방지 (버튼으로만 제어)
+      on: {
+        reachBeginning: function() {
+          $controls.find('.news_prev').addClass('disabled');
+        },
+        reachEnd: function() {
+          $controls.find('.news_next').addClass('disabled');
+        },
+        fromEdge: function() {
+          $controls.find('.news_prev, .news_next').removeClass('disabled');
+        }
+      }
+    });
 
-      $controls
-        .find('.news_prev').toggleClass('disabled', pageIndex === 0);
-      $controls
-        .find('.news_next').toggleClass('disabled', pageIndex >= totalPages - 1);
-    }
+    // Swiper 인스턴스 저장
+    window.newsSwipers.push(swiper);
 
-    // 초기 표시
-    showPage(0);
-
-    // 이전/다음 클릭 핸들러
+    // 커스텀 네비게이션 버튼 연결
     $controls.find('.news_prev')
-      .off('click.newsSlider')
-      .on('click.newsSlider', function(e) {
+      .off('click.newsSwiper')
+      .on('click.newsSwiper', function(e) {
         e.preventDefault();
-        if (currentPage > 0) {
-          currentPage--;
-          showPage(currentPage);
+        if (!$(this).hasClass('disabled')) {
+          swiper.slidePrev();
         }
       });
 
     $controls.find('.news_next')
-      .off('click.newsSlider')
-      .on('click.newsSlider', function(e) {
+      .off('click.newsSwiper')
+      .on('click.newsSwiper', function(e) {
         e.preventDefault();
-        if (currentPage < totalPages - 1) {
-          currentPage++;
-          showPage(currentPage);
+        if (!$(this).hasClass('disabled')) {
+          swiper.slideNext();
         }
       });
+
+    // 초기 상태 설정
+    if (swiper.isBeginning) {
+      $controls.find('.news_prev').addClass('disabled');
+    }
+    if (swiper.isEnd) {
+      $controls.find('.news_next').addClass('disabled');
+    }
   });
 }
 
 // 윈도우 리사이즈와 문서 로드 시 재초기화 - 통합된 핸들러에서 처리됨
 $(document).ready(initNewsSlider);
+
+// 윈도우 리사이즈 시 뉴스 슬라이더 재초기화
+$(window).on('resize', function() {
+  clearTimeout(window.newsResizeTimer);
+  window.newsResizeTimer = setTimeout(function() {
+    initNewsSlider();
+  }, 300);
+});
 
 
 // 모바일에서 테이블 스타일 변환 함수
@@ -1362,3 +1372,36 @@ function onYouTubeIframeAPIReady() {
 
 // YouTube API가 함수를 찾을 수 있도록 전역으로 노출
 window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+
+
+
+/**
+ * 뉴스 탭 메뉴 기능
+ * news_tab_menu의 버튼 클릭 시 해당하는 tab_panel을 활성화하고 뉴스 슬라이더를 재초기화합니다.
+ */
+$(document).ready(function() {
+  // 뉴스 탭 메뉴 버튼 클릭 이벤트
+  $('.news_tab_menu li button').on('click', function() {
+    // 클릭된 버튼의 인덱스를 구합니다 (button 요소만 카운트)
+    var clickedIndex = $('.news_tab_menu li button').index(this);
+    
+    // 모든 탭 메뉴에서 active 클래스 제거
+    $('.news_tab_menu li').removeClass('active');
+    
+    // 클릭된 탭 메뉴에 active 클래스 추가
+    $(this).closest('li').addClass('active');
+    
+    // 모든 탭 패널에서 active 클래스 제거
+    $('.news_tab_content .tab_panel').removeClass('active');
+    
+    // 해당 인덱스의 탭 패널에 active 클래스 추가
+    $('.news_tab_content .tab_panel').eq(clickedIndex).addClass('active');
+    
+    // 뉴스 슬라이더 재초기화 (새로 활성화된 탭 패널의 슬라이더를 위해)
+    setTimeout(function() {
+      initNewsSlider();
+    }, 100);
+    
+  });
+});

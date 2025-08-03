@@ -512,10 +512,6 @@ $m720: 720px;
     transform: scale(var(--scale));
     transform-origin: left top;
     
-    // PC 모드에서도 fullPage.js가 정상 동작하도록
-    #fullpage {
-      // 기본 fullPage.js 동작 유지
-    }
   }
 
   &:not(.pc-mode) {

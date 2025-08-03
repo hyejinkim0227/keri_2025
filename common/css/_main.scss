@@ -102,8 +102,6 @@ $sidebar-width: 116px;
 }
 
 .section3 {
-  padding-top: 50px !important;
-  .container{width: 100% !important;}
   .img {
     &.img1 {
       img {
@@ -130,7 +128,6 @@ $sidebar-width: 116px;
 }
 
 .section4 {
-  .container{width: 1300px !important;}
   .img {
     opacity: 0;
     transition: all 1s;
@@ -152,7 +149,6 @@ $sidebar-width: 116px;
 }
 
 .section5 {
-  .container{width: 1300px !important;}
   .img {
     opacity: 0;
     transform: translateY(100px);
@@ -169,12 +165,15 @@ $sidebar-width: 116px;
   }
 }
 
+#fullpage{
+ // padding-left: $sidebar-width;
 
+}
 section{
   margin-left: $sidebar-width;
-  width: calc(100% - 116px) !important;
-  // width: calc(100% + 44px) !important;
-  //height: 100vh;
+  width: calc(100% - 80px) !important;
+ // width: calc(100% + 44px) !important;
+  height: 100vh;
   overflow: visible;
   padding-top: 90px !important;
   table-layout: 100% !important;
@@ -199,8 +198,8 @@ section{
     margin: 0 auto;
     width: 100% !important;
     height: auto; // 모바일에서 자동 높이
-    //min-height: 100vh; // 최소 높이 보장
-    //overflow-y: auto; // 세로 스크롤 허용
+    min-height: 100vh; // 최소 높이 보장
+    overflow-y: auto; // 세로 스크롤 허용
     padding-top: 50px !important;
     table-layout: unset !important;
     display: block !important;
@@ -224,7 +223,7 @@ section{
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -1px;
-    margin-bottom: 40px; 
+    margin-bottom: 59px; 
     color: #000;
     text-align: center;
   
@@ -311,12 +310,10 @@ section{
     transition: opacity 0.3s ease; // 부드러운 투명도 전환 효과 추가
   
     li {
-     // margin-bottom: 15px;
-  
       a {
           position: relative;
-         padding: 8px 10px;
-         display: block;
+          padding: 8px 10px;
+          display: block;
           cursor: pointer;
           background: none;
           width: auto;
@@ -344,8 +341,7 @@ section{
   
       &.active a {
         padding: 5px 10px;
-         width: 60px;
-        // height: 40px;
+        width: 60px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -371,27 +367,7 @@ section{
     li[data-menuanchor="page3"] .section-name{ background: url(../images/main/indicator_news.png) no-repeat top center/21px 19px; } 
     li[data-menuanchor="page4"] .section-name{ background: url(../images/main/indicator_certification.png) no-repeat top center/21px 24px; }
     li[data-menuanchor="page5"] .section-name{ background: url(../images/main/indicator_promo.png) no-repeat top center/20px 23px; }
-  
-    // 반응형 - 태블릿 (1080px 이하)
-    @media screen and (max-width: 1080px) {
-      display: none !important;
-      left: 30px;
-  
-      li {
-        margin-bottom: 20px;
-  
-        &.active a {
-          width: 35px;
-          height: 35px;
-  
-          .section-name {
-            font-size: 11px;
-            padding-top: 24px;
-          }
-        }
-      }
-    }
-  
+
     // 반응형 - 모바일 (1080px 이하)
     @media screen and (max-width: 1080px) {
       display: none;
@@ -401,15 +377,13 @@ section{
 
   /*메인배너*/
   .main_banner {
-    width: calc(100% - 116px) !important;
     display: flex;
     align-self: start;
-    justify-self: stretch;
+    justify-content: center;
     position: relative;
+    min-height: 100vh;
     background:  url(../images/main/main_bg.png) no-repeat center center/cover;
     background-attachment: scroll, fixed;
-
-    
     
     .fp-tableCell{
       display: flex;
@@ -439,16 +413,18 @@ section{
     }
 
     .main_banner_left {
-      flex: 1;
       position: relative;
       z-index: 2;
+      height: 100%;
+      width: 100%;
+      max-width: 1200px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      //padding-left: 210px;
+     justify-content: center;
+      align-items: self-start;
+      padding-left: 210px;
 
-      >div{width: 760px; margin: auto;}
+
     
       h3 {  
         color: #fff;
@@ -490,8 +466,7 @@ section{
               box-shadow: 8.9px 4.5px 10px 0 rgba(19, 58, 131, 0.2);
               border-radius: 10px 17px 17px 17px;
               top: -20px;
-              right: 250px;
-              transition: all 0.3s ease;
+              right: 215px;
             }
             
             input {
@@ -597,7 +572,7 @@ section{
         }
       }
 
-      >div> ul {
+      > ul {
         display: flex;
         gap: 46px;
         align-items: center;
@@ -639,26 +614,27 @@ section{
       
     }
     .main_banner_right { 
-      //height: 100%;
-      width: 380px; transition: all 0.3s ease;
+      height: 100%;
+      width: 380px;
       max-width: 35vw; // 화면 크기에 따라 조정
       z-index: 2;
       position: relative;
-    
 
       .m_main_banner_right_btn{
         display: none;
       }
       .main_banner_right_con {
-        //display:flex;
-        //flex-direction: column;
-        padding: 0 40px 50px;
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+        height: calc(100vh - 250px);
+        
         &:after{
           content: '';
           display: block;
           position: absolute;
           border-radius: 0 0 0 60px;
-          height: 666px;
+          height: calc(80vh + 25px);
           top: -95px;
           left: 0;
           width: 100%;
@@ -669,12 +645,14 @@ section{
         border-radius: 0 0 0 60px;
         overflow: hidden; // 텍스트가 컨테이너를 벗어나지 않도록
         h3 {
-          margin-top: 50px;
+          padding: 0 40px;
+          margin-top: 40px;
           color: #fff;
-          margin-bottom: 35px;
+          margin-bottom: 40px;
         }
 
         ul { 
+          padding: 0 40px;
           li {
             border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 
@@ -718,11 +696,13 @@ section{
               a span:first-child {
                 background: #fff;
                 color: #000;
+                
               }
             }
           }
         }
         > a {
+          margin: 0 40px;
           display: block;
           text-align: center;
           margin-top: 20px;
@@ -744,7 +724,7 @@ section{
         height: 250px;
         border-radius: 60px 0 0 0;
         overflow: hidden;
-        //opacity: 0.8;
+        opacity: 0.8;
         iframe {
           position: absolute;
           top: 50%;
@@ -756,6 +736,11 @@ section{
         }
       }
     }
+    @media screen and (max-width: 1420px){
+      .main_banner_left{
+        padding-left: 100px;
+      }
+    }
 
     @media screen and (max-width: 1340px){
         .fp-tableCell{
@@ -764,11 +749,11 @@ section{
         }
       
       .main_banner_right{
-        width: 300px; transition: all 0.3s ease;  
-        .main_banner_right_con{padding: 0 25px 40px;}
+        width: 258px;
 
       }
       .main_banner_left{
+        max-width: 650px;
           h3{
             font-size: $fs-30;
             b{
@@ -782,7 +767,7 @@ section{
                   padding-left: 20px;
                 }
                 &:after{
-                  right: 250px; transition: all 0.3s ease;  
+                  right: 200px;
                 }
               }
             }
@@ -790,17 +775,17 @@ section{
           >ul{ gap: 20px;}
        }
     }
-    @media screen and (max-width: 1300px){ 
+    @media screen and (max-width: 1300px){
+      
       .main_banner_left{
         padding-left: 0;
-        >div{width: 570px;
-          >ul{gap: 16px;}
-        }
         .search{
           form{
             .search_input{
-              input{max-width: 400px;}
-              &:after{right: 215px; transition: all 0.3s ease;  }
+
+              input{
+                max-width: 400px;
+              }
             }
           }
         }
@@ -808,7 +793,6 @@ section{
       .main_banner_right{
         width: 320px;
         .main_banner_right_con{
-          &:after{ height: 656px;}
           h3{
             padding-left: 20px;
           }
@@ -847,7 +831,7 @@ section{
     }
     // 반응형 스타일 - 태블릿 (900px 이하)
     @media screen and (max-width: 1080px) {
-      min-height: 700px; width: 100% !important;
+      min-height: 700px;
 
       &::after{
         display: none;
@@ -1272,7 +1256,7 @@ section{
               }
 
               &:hover {
-                transform: translateY(-2px); 
+                transform: translateY(-2px);
                 
                 span {
                   background: rgba(0, 0, 0, 0.95);
@@ -1341,546 +1325,542 @@ section{
       }
   }
 
-  /*연구 분야 도메인*/
-  .domain { 
+ /*연구 분야 도메인*/
+ .domain { 
+  position: relative;
+  border-radius: 0 0 0 97px;
+  background: #020203 url(../images/main/domain_bg.png) no-repeat center center;
+  padding-top: 0 !important;
+
+  .container {
+    //position: relative;
+    z-index: 2;
+    //max-width: min(1600px, 100%); // 최대 너비를 늘리고 반응형으로 조정
+    margin-left: 0;
+    //height: 830px;
+    //height: 100vh !important;
+    //width: 100%;
+    display: flex;
+    align-items: center;
+    //overflow: visible; // visual 이미지가 보이도록
+    //min-width: 320px; // 최소 너비 보장
+    transition: height 0.3s ease; // 높이 변화 시 부드러운 전환
+  }
+
+  // 좌측 네비게이션 (slick.js)
+  // 조정현 수정 : 2025.08.03
+  .domain-nav {
+    flex: 0 0 320px;
     position: relative;
-    border-radius: 0 0 0 97px;
-    background: #020203 url(../images/main/domain_bg.png) no-repeat center center;
-    padding-top: 0 !important;
+    height: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    max-height: 850px;
+    
+    // .slick-list {
+    //   height: 100%;
+    //   overflow: hidden;
+    //   padding: 81px 0 !important;
+    //   width: 320px;
+    //   transition: all 0.3s ease; // 부드러운 전환 효과
+    // }
+    
+    // .slick-track {
+    //   height: 100%;
+    //   display: flex !important;
+    //   flex-direction: column;
+    //   transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
+    //   .slick-slide{
+    //     min-height: unset !important;
+    //   }
+    // }
 
-    .container {
-      //position: relative;
-      z-index: 2;
-      //max-width: min(1600px, 100%); // 최대 너비를 늘리고 반응형으로 조정
-      margin-left: 0;
-      //height: 830px;
-      //height: 100vh !important;
-      //width: 100%;
-      display: flex;
-      align-items: center;
-      //overflow: visible; // visual 이미지가 보이도록
-      //min-width: 320px; // 최소 너비 보장
-      transition: height 0.3s ease; // 높이 변화 시 부드러운 전환
-
-      &.ready {
-        visibility: hidden;
-      }
-    }
-
-    // 좌측 네비게이션 (slick.js)
-    // 조정현 수정 : 2025.08.03
-    .domain-nav {
-      flex: 0 0 320px;
-      position: relative;
+    .swiper-wrapper {
       height: 100%;
-      margin-left: 0;
-      margin-right: 0;
-      max-height: 850px;
-      
-      // .slick-list {
-      //   height: 100%;
-      //   overflow: hidden;
-      //   padding: 81px 0 !important;
-      //   width: 320px;
-      //   transition: all 0.3s ease; // 부드러운 전환 효과
-      // }
-      
-      // .slick-track {
-      //   height: 100%;
-      //   display: flex !important;
-      //   flex-direction: column;
-      //   transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
-      //   .slick-slide{
-      //     min-height: unset !important;
-      //   }
-      // }
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
+    }
+    
+    // nav-item 스타일 우선순위 강화
+    .swiper-slide.nav-item {
+      padding: 40px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease; // 전환 효과 복원
+      opacity: 0.5;
+      height: 80px !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transform: scale(0.9); // 크기 변화 효과 복원
+      margin: 0;
 
-      .swiper-wrapper {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
+      // 가로 중앙 정렬
+      background: transparent ;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16) ;
+      border-right: 1px solid rgba(255, 255, 255, 0.16) ;
+       
+      h3 {
+        font-family: $ff-sbaggro ;
+        font-weight: 300 ;
+        margin: 0 ;
+        color: rgba(255, 255, 255, 0.8) ;
+        font-size: $fs-16 ;
+        transition: all 0.3s ease ; // 전환 효과 복원
       }
       
-      // nav-item 스타일 우선순위 강화
-      .swiper-slide.nav-item {
-        padding: 40px 20px;
-        cursor: pointer;
-        transition: all 0.3s ease; // 전환 효과 복원
-        opacity: 0.5;
-        height: 80px !important;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        transform: scale(0.9); // 크기 변화 효과 복원
-        margin: 0;
+      img {
+        display: none ;
+        transition: all 0.3s ease ; // 전환 효과 복원
+      }
 
-        // 가로 중앙 정렬
-        background: transparent ;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16) ;
-        border-right: 1px solid rgba(255, 255, 255, 0.16) ;
-         
-        h3 {
-          font-family: $ff-sbaggro ;
-          font-weight: 300 ;
-          margin: 0 ;
-          color: rgba(255, 255, 255, 0.8) ;
-          font-size: $fs-16 ;
+        // swiper-slide-active (활성화된 아이템)
+        &.swiper-slide-active {
+          padding: 35px 30px;
+          width: 320px  !important;
+          height: 162px  !important;
+          opacity: 1 ;
+          border-radius: 15px ;
+          position: relative ;
+          z-index: 10 ;
+          background: $color1 url(../images/main/domain_arrow.png) no-repeat right bottom ;
+          justify-content: space-between ;
+          transform: scale(1) ; // 크기 변화 효과 복원
           transition: all 0.3s ease ; // 전환 효과 복원
+          border: none ;
+
+        h3 {
+          display: block ;
+          font-size: $fs-19 ;
+          font-weight: 400 ;
+          color: #fff ;
         }
         
         img {
-          display: none ;
-          transition: all 0.3s ease ; // 전환 효과 복원
-        }
-
-          // swiper-slide-active (활성화된 아이템)
-          &.swiper-slide-active {
-            padding: 35px 30px;
-            width: 320px  !important;
-            height: 162px  !important;
-            opacity: 1 ;
-            border-radius: 15px ;
-            position: relative ;
-            z-index: 10 ;
-            background: $color1 url(../images/main/domain_arrow.png) no-repeat right bottom ;
-            justify-content: space-between ;
-            transform: scale(1) ; // 크기 변화 효과 복원
-            transition: all 0.3s ease ; // 전환 효과 복원
-            border: none ;
-
-          h3 {
-            display: block ;
-            font-size: $fs-19 ;
-            font-weight: 400 ;
-            color: #fff ;
-          }
-
-          img {
-            display: block ;
-            width: auto ;
-            height: auto ;
-            max-width: 60px ;
-            max-height: 60px ;
-            object-fit: contain ;
-          }
-        }
-
-        // 중앙 아이템 위아래의 아이템들 스타일 조정
-        &.slick-active {
-          transform: scale(0.95) ; // 크기 변화 효과 복원
-          
-          &:not(.slick-center) {
-            h3 {
-              font-size: $fs-16 ;
-            }
-          }
+          display: block ;
+          width: auto ;
+          height: auto ;
+          max-width: 60px ;
+          max-height: 60px ;
+          object-fit: contain ;
         }
       }
-      
-      // slick dots 숨기기
-      .slick-dots {
-        display: none ;
+
+      // 중앙 아이템 위아래의 아이템들 스타일 조정
+      &.slick-active {
+        transform: scale(0.95) ; // 크기 변화 효과 복원
+        
+        &:not(.slick-center) {
+          h3 {
+            font-size: $fs-16 ;
+          }
+        }
       }
     }
+    
+    // slick dots 숨기기
+    .slick-dots {
+      display: none ;
+    }
+  }
 
-    // 우측 콘텐츠 (slick.js)
-    .domain-content {
-      flex: 1;
+  // 우측 콘텐츠 (slick.js)
+  .domain-content {
+    flex: 1;
+    position: relative;
+    height: 730px;
+    width: 100%;  
+    max-width: 1000px ; 
+    transition: all 0.3s ease;
+    //margin-right: 30px;
+    //padding: 30px 20px 50px 140px; 
+    margin: 100px auto; border: 1px solid #0b50d0;
+    
+    .slick-list {
+      height: 100%;
+      transition: height 0.3s ease; // 높이 변화 시 부드러운 전환
+    }
+    
+    .slick-track {
+      height: 100%;
+      display: flex !important;
+      transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
+    }
+    
+    .content-slide {
+      // flex: 1;
+      height: 100% !important;
+      // width: 100% !important;
       position: relative;
-      height: 730px;
-      width: 100%;  
-      max-width: 1000px ; 
-      transition: all 0.3s ease;
-      //margin-right: 30px;
-      //padding: 30px 20px 50px 140px; 
-      margin: 100px auto; border: 1px solid #0b50d0;
-      
-      .slick-list {
-        height: 100%;
-        transition: height 0.3s ease; // 높이 변화 시 부드러운 전환
-      }
-      
-      .slick-track {
-        height: 100%;
-        display: flex !important;
-        transition: transform 0.3s ease; // 슬라이더 이동 시 부드러운 전환
-      }
-      
-      .content-slide {
-        // flex: 1;
-        height: 100% !important;
-        // width: 100% !important;
+      overflow: visible; // hidden에서 visible로 변경하여 absolute 요소가 보이도록
+     
+
+      .content-slide-inner {
+        width: 650px;
+        height: 383px;
         position: relative;
-        overflow: visible; // hidden에서 visible로 변경하여 absolute 요소가 보이도록
-       
-
-        .content-slide-inner {
-          width: 650px;
-          height: 383px;
-          position: relative;
-          z-index: 2;
-          border-radius: 37px;
-          box-shadow: 6.3px 9px 21px 0 rgba(0, 0, 0, 0.15);
-          background-color: rgba(23, 70, 157, 0.3);
-          font-family: $ff-pretendardgov;
-          padding: 56px 60px;
-          overflow: hidden;
-          transition: all 0.3s ease; // 부드러운 전환 효과
-
-          h3 {
-            font-size: $fs-28;
-            font-weight: 300;
-            color: #fff;
-            margin-bottom: 16px;
-            font-family: $ff-sbaggro;
-            line-height: 1;
-            letter-spacing: -0.7px;
-          }
-  
-          span {
-            display: block;
-            color: rgba(255, 255, 255, 0.5);
-            font-size: $fs-16;
-            margin-bottom: 30px;
-            line-height: 1.38;
-
-          }
-
-          > p {
-            font-size: $fs-17;
-            color: #fff;
-            line-height: 1.7;
-            letter-spacing: -0.51px;
-            font-weight: 300;
-            margin-bottom: 0;
-          }
-        }
-
-        .visual{ 
-          background-color: #ededed;
-          border-radius: 38px;
-          position: absolute;
-          right: 0; // padding을 넘어서 container의 실제 오른쪽 끝으로 이동
-          bottom: 0px;
-          margin: 0;
-          z-index: 1; // content-slide-inner 뒤로 배치
-          transition: all 0.3s ease; // 부드러운 전환 효과
-          
-          img{
-            display: block;
-            border-radius: 30px;
-            max-width: 500px;
-            transition: all 0.3s ease; // 이미지 전환 효과
-          }
-         
-        }
-
-        // 짝수번째 슬라이드 (data-index가 1,3,5,7,9인 경우) 레이아웃 반전
-        &[data-index="1"],
-        &[data-index="3"], 
-        &[data-index="5"],
-        &[data-index="7"],
-        &[data-index="9"] {
-          .content-slide-inner {
-            position: absolute;
-            right: 0; // 패딩만큼 오른쪽 여백
-            bottom: 0px; // 패딩만큼 하단 여백
-            transition: all 0ㄴ3s ease; // 위치 변화 시 부드러운 전환
-          }
-          
-          .visual {
-            top: 0;
-            bottom: unset;
-            right: auto;//
-            transition: all 0.3s ease; // 위치 변화 시 부드러운 전환
-          }
-        }
-      }
-      
-      // slick dots 숨기기
-      .slick-dots {
-        display: none !important;
-      }
-    }
-
-    // 컨트롤 버튼
-    .domain-controls-wrap{
-      position: absolute; right: 0; top: 50%; width: calc(100% - 320px); height: 36px;
-      transform: translateY(-50%);
-      z-index: 10;
-      height: 162px; border: 1px solid red;
-
-      .domain-controls {
-        width: 1000px;
-        position: absolute;
-        height: 36px;
-        bottom: 0;
-        left: 50%; margin-left: -500px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-        z-index: 10;
+        z-index: 2;
+        border-radius: 37px;
+        box-shadow: 6.3px 9px 21px 0 rgba(0, 0, 0, 0.15);
+        background-color: rgba(23, 70, 157, 0.3);
+        font-family: $ff-pretendardgov;
+        padding: 56px 60px;
+        overflow: hidden;
         transition: all 0.3s ease; // 부드러운 전환 효과
-        border: 1px solid greenyellow;
 
-        .pagination {
-            color: #fff;
-            font-size: $fs-20;
-
-            .current {
-              font-weight: 600;
-            }
-        }
-
-        button {
-          width: 36px;
-          height: 36px;
-          cursor: pointer;
-          transition: all 0.3s ease; // 버튼 호버 효과
-          &.prev {
-            background: url(../images/main/domain_prev.png) no-repeat center center;
-          }
-          &.next {
-            background: url(../images/main/domain_next.png) no-repeat center center;
-          }
-          &.pause {
-            background: url(../images/main/domain_pause.png) no-repeat center center;
-            
-          }
-          &.play {
-            background: url(../images/main/domain_play.png) no-repeat center center/20px auto;
-
-          }
-        }
-      }
-    } 
-
-    // 짝수번째 슬라이드일 때 컨트롤 버튼 위치 변경
-    &.even-slide .domain-controls {
-      bottom: auto;         /* 기존 left 초기화 */
-      top: 0;
-      justify-content: flex-end;
-      transform: unset;
-      transition: all 0.3s ease; // 위치 변화 시 부드러운 전환
-    }
-
-    // 애니메이션
-    @keyframes fadeInSlide {
-      0% {
-        opacity: 0;
-        transform: translateX(30px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-    @media (max-width: 1640px) {
-      .domain-content {
-        transform: scale(0.8);
-        max-width: 800px; /* 1000px * 0.8 */
-      }
-      .domain-controls-wrap {
-        transform: scale(0.8);
-        width: 800px;
-      }
-      &.even-slide {
-        .domain-controls-wrap {
-        }
-      }
-    }
-    @media (max-width: 1420px) {
-      .domain-content { max-width: 700px; transition: all 0.3s ease;}
-      &.even-slide{
-        .domain-controls{
-          right: calc(50vw - 500px); 
-          top: calc(50vh - 50px);
-        }
-        .domain-content{
-          .content-slide{
-            .content-slide-inner{
-              height: 350px;
-              padding: 46px 50px;
-              right: 0;
-            }
-            .visual{
-            left: 0;
-            }
-          }
-        }
-    }
-    .domain-controls{
-      right: calc(100% - 600px);
-    }
-      .domain-content{
-        padding-left: 30px;
-        .content-slide{
-          .visual{
-            right: 0;
-          }
-        }
-      }
-
-    //   &.even-slide{
-    //     .domain-controls{
-    //       right: calc(50vw - 380px); 
-    //     }
-    // }
-    }
-
-    // 반응형 - 모바일 (1080px 이하)
-    @media (max-width: 1080px) {
-      padding: 44px 0 40px;
-      background: 
-                  url(../images/main/m_domain_bg.png) no-repeat bottom center/cover;
-      border-radius: 0;
-      
-      .container {
-        flex-direction: column;
-        height: auto !important; // 모바일에서는 자동 높이
-        gap: 0;
-        padding: 0 20px;
-        max-width: 100%;
-        display: block;
-        transition: none; // 모바일에서는 전환 효과 제거
-      }
-
-      // 네비게이션 숨김
-      .domain-nav {
-        display: none;
-      }
-
-      // 모바일 세로 카드 슬라이더로 변경
-      .domain-content {
-        padding: 0;
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-        height: auto; // 모바일에서는 자동 높이
-        
-        .slick-list {
-          height: auto; // 모바일에서는 자동 높이
-        }
-        
-        .content-slide {
-          opacity: 0.7;
-          transform: scale(0.9);
-          transition: all 0.3s ease;
-          display: flex;
-          flex-direction: column-reverse;
-          align-items: center;
-          gap: 28px;
-          height: auto !important; // 모바일에서는 자동 높이
-          
-          &.slick-center {
-            opacity: 1;
-            transform: scale(1); // 모바일에서도 크기 변화 효과 복원
-          }
-          
-          // 레이아웃 리셋
-          &[data-index] {
-            .content-slide-inner {
-              position: unset;
-              right: auto;
-              bottom: auto;
-              top: auto;
-            }
-            
-            .visual {
-              position: unset;
-              right: auto;
-              bottom: auto;
-              top: auto;
-            }
-          }
-
-          .content-slide-inner {
-            width: 100%;
-            height: auto;
-            padding: 27px 33px;
-            border-radius: 30px;
-            background-color: rgba(23, 70, 157, 0.26);
-         
-
-            h3 {
-              font-size: $fs-17;
-              margin-bottom:12.5px;
-
-            }
-            
-            span {
-              font-size: $fs-12;
-              margin-bottom: 15px;
-              opacity: 0.8;
-              display: block;
-            }
-            
-            > p {
-              font-size: $fs-14;
-              line-height: 1.21;
-             font-weight: 300;
-            }
-          }
-
-          .visual {
-            text-align: center;
-            background: none;
-            border-radius: 0;
-            width: 100%;
-            
-            img {
-              margin: 0 auto;
-              width: 100%;
-              max-width: 300px;
-              height: auto;
-              border-radius: 15px;
-              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            }
-          }
-        }
-        
-      }
-
-      .domain-controls {
-        bottom: 46%;
-        left: calc(50vw + 50px);
-        right: auto;
-        transform: none;
-        justify-content: center;
-        width: auto;
-        
-        .pagination {
-          font-size: $fs-14;
+        h3 {
+          font-size: $fs-28;
+          font-weight: 300;
           color: #fff;
+          margin-bottom: 16px;
+          font-family: $ff-sbaggro;
+          line-height: 1;
+          letter-spacing: -0.7px;
         }
 
-        button {
-          width: 17px;
-          height: 17px;
+        span {
+          display: block;
+          color: rgba(255, 255, 255, 0.5);
+          font-size: $fs-16;
+          margin-bottom: 30px;
+          line-height: 1.38;
 
+        }
+
+        > p {
+          font-size: $fs-17;
+          color: #fff;
+          line-height: 1.7;
+          letter-spacing: -0.51px;
+          font-weight: 300;
+          margin-bottom: 0;
         }
       }
 
-
-      &.even-slide .domain-controls {
-        left: calc(50% + 50px);
-        top: auto;
-        right: auto;
-        bottom: 46%;
+      .visual{ 
+        background-color: #ededed;
+        border-radius: 38px;
         position: absolute;
-        transform: none;
-        justify-content: center;
-        margin-top: 50px;
+        right: 0; // padding을 넘어서 container의 실제 오른쪽 끝으로 이동
+        bottom: 0px;
+        margin: 0;
+        z-index: 1; // content-slide-inner 뒤로 배치
+        transition: all 0.3s ease; // 부드러운 전환 효과
+        
+        img{
+          display: block;
+          border-radius: 30px;
+          max-width: 500px;
+          transition: all 0.3s ease; // 이미지 전환 효과
+        }
+       
+      }
+
+      // 짝수번째 슬라이드 (data-index가 1,3,5,7,9인 경우) 레이아웃 반전
+      &[data-index="1"],
+      &[data-index="3"], 
+      &[data-index="5"],
+      &[data-index="7"],
+      &[data-index="9"] {
+        .content-slide-inner {
+          position: absolute;
+          right: 0; // 패딩만큼 오른쪽 여백
+          bottom: 0px; // 패딩만큼 하단 여백
+          transition: all 0ㄴ3s ease; // 위치 변화 시 부드러운 전환
+        }
+        
+        .visual {
+          top: 0;
+          bottom: unset;
+          right: auto;//
+          transition: all 0.3s ease; // 위치 변화 시 부드러운 전환
+        }
       }
     }
-    @media (max-width: 1080px){
-      .container{
-        height: auto !important;
+    
+    // slick dots 숨기기
+    .slick-dots {
+      display: none !important;
+    }
+  }
+
+  // 컨트롤 버튼
+  .domain-controls-wrap{
+    position: absolute; right: 0; top: 50%; width: calc(100% - 320px); height: 36px;
+    transform: translateY(-50%);
+    z-index: 10;
+    height: 162px; border: 1px solid red;
+
+    .domain-controls {
+      width: 1000px;
+      position: absolute;
+      height: 36px;
+      bottom: 0;
+      left: 50%; margin-left: -500px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      z-index: 10;
+      transition: all 0.3s ease; // 부드러운 전환 효과
+      border: 1px solid greenyellow;
+
+      .pagination {
+          color: #fff;
+          font-size: $fs-20;
+
+          .current {
+            font-weight: 600;
+          }
+      }
+
+      button {
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        transition: all 0.3s ease; // 버튼 호버 효과
+        &.prev {
+          background: url(../images/main/domain_prev.png) no-repeat center center;
+        }
+        &.next {
+          background: url(../images/main/domain_next.png) no-repeat center center;
+        }
+        &.pause {
+          background: url(../images/main/domain_pause.png) no-repeat center center;
+          
+        }
+        &.play {
+          background: url(../images/main/domain_play.png) no-repeat center center/20px auto;
+
+        }
+      }
+    }
+  } 
+
+  // 짝수번째 슬라이드일 때 컨트롤 버튼 위치 변경
+  &.even-slide .domain-controls {
+    bottom: auto;         /* 기존 left 초기화 */
+    top: 0;
+    justify-content: flex-end;
+    transform: unset;
+    transition: all 0.3s ease; // 위치 변화 시 부드러운 전환
+  }
+
+  // 애니메이션
+  @keyframes fadeInSlide {
+    0% {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @media (max-width: 1640px) {
+    .domain-content {
+      transform: scale(0.8);
+      max-width: 800px; /* 1000px * 0.8 */
+    }
+    .domain-controls-wrap {
+      transform: scale(0.8);
+      width: 800px;
+    }
+    &.even-slide {
+      .domain-controls-wrap {
       }
     }
   }
+  @media (max-width: 1420px) {
+    .domain-content { max-width: 700px; transition: all 0.3s ease;}
+    &.even-slide{
+      .domain-controls{
+        right: calc(50vw - 500px); 
+        top: calc(50vh - 50px);
+      }
+      .domain-content{
+        .content-slide{
+          .content-slide-inner{
+            height: 350px;
+            padding: 46px 50px;
+            right: 0;
+          }
+          .visual{
+          left: 0;
+          }
+        }
+      }
+  }
+  .domain-controls{
+    right: calc(100% - 600px);
+  }
+    .domain-content{
+      padding-left: 30px;
+      .content-slide{
+        .visual{
+          right: 0;
+        }
+      }
+    }
+
+  //   &.even-slide{
+  //     .domain-controls{
+  //       right: calc(50vw - 380px); 
+  //     }
+  // }
+  }
+
+  // 반응형 - 모바일 (1080px 이하)
+  @media (max-width: 1080px) {
+    padding: 44px 0 40px;
+    background: 
+                url(../images/main/m_domain_bg.png) no-repeat bottom center/cover;
+    border-radius: 0;
+    
+    .container {
+      flex-direction: column;
+      height: auto !important; // 모바일에서는 자동 높이
+      gap: 0;
+      padding: 0 20px;
+      max-width: 100%;
+      display: block;
+      transition: none; // 모바일에서는 전환 효과 제거
+    }
+
+    // 네비게이션 숨김
+    .domain-nav {
+      display: none;
+    }
+
+    // 모바일 세로 카드 슬라이더로 변경
+    .domain-content {
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      height: auto; // 모바일에서는 자동 높이
+      
+      .slick-list {
+        height: auto; // 모바일에서는 자동 높이
+      }
+      
+      .content-slide {
+        opacity: 0.7;
+        transform: scale(0.9);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 28px;
+        height: auto !important; // 모바일에서는 자동 높이
+        
+        &.slick-center {
+          opacity: 1;
+          transform: scale(1); // 모바일에서도 크기 변화 효과 복원
+        }
+        
+        // 레이아웃 리셋
+        &[data-index] {
+          .content-slide-inner {
+            position: unset;
+            right: auto;
+            bottom: auto;
+            top: auto;
+          }
+          
+          .visual {
+            position: unset;
+            right: auto;
+            bottom: auto;
+            top: auto;
+          }
+        }
+
+        .content-slide-inner {
+          width: 100%;
+          height: auto;
+          padding: 27px 33px;
+          border-radius: 30px;
+          background-color: rgba(23, 70, 157, 0.26);
+       
+
+          h3 {
+            font-size: $fs-17;
+            margin-bottom:12.5px;
+
+          }
+          
+          span {
+            font-size: $fs-12;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            display: block;
+          }
+          
+          > p {
+            font-size: $fs-14;
+            line-height: 1.21;
+           font-weight: 300;
+          }
+        }
+
+        .visual {
+          text-align: center;
+          background: none;
+          border-radius: 0;
+          width: 100%;
+          
+          img {
+            margin: 0 auto;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+          }
+        }
+      }
+      
+    }
+
+    .domain-controls {
+      bottom: 46%;
+      left: calc(50vw + 50px);
+      right: auto;
+      transform: none;
+      justify-content: center;
+      width: auto;
+      
+      .pagination {
+        font-size: $fs-14;
+        color: #fff;
+      }
+
+      button {
+        width: 17px;
+        height: 17px;
+
+      }
+    }
+
+
+    &.even-slide .domain-controls {
+      left: calc(50% + 50px);
+      top: auto;
+      right: auto;
+      bottom: 46%;
+      position: absolute;
+      transform: none;
+      justify-content: center;
+      margin-top: 50px;
+    }
+  }
+  @media (max-width: 1080px){
+    .container{
+      height: auto !important;
+    }
+  }
+}
 
   /*KERI 소식*/
   .news {
@@ -1893,11 +1873,10 @@ section{
       display: block;
       position: absolute;
       left: 0;
-      top: 140px;
+      bottom: 100px;
       z-index: -1;
-      width: 50%;
-      border-radius: 100px 0 0 0;
-      height: 550px;
+      width: calc(100% - 100px);
+      height: 225px;
       background: #f7f9ff;
       transform: translateY(100%);
       animation: slideInFromLeft 0.6s ease-out 0.2s forwards;
@@ -1906,25 +1885,25 @@ section{
 
     h2{
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 59px;
     }
 
     .news_tab {
       position: relative;
       width: 100%;
-      max-width: 1300px;
-      //height: 480px;
+      max-width: min(calc(100% - 100px), 1450px);
+      height: 480px;
       display: flex;
       align-items: flex-start;
-      //padding:60px 65px 60px 189px;
-      margin: auto;
-      //background: #f7f9ff;
+      padding:60px 65px 60px 189px;
+      background: #f7f9ff;
       border-radius: 100px 100px 0 0;
       z-index: 2;
 
       .container{
         width: 100%;
         display: flex;
+        gap: 78px;
       }
       @media screen and (max-width: 1590px) {
        padding-left: 50px;
@@ -1945,18 +1924,17 @@ section{
 
 
       @media screen and (max-width: 1080px) {
-        
         .container {
           flex-direction: column;
           gap: 30px;
         }
       }
+
       .news_tab_menu { 
-        width: 315px; 
+        width: 200px; 
         flex-shrink: 0; 
-        padding-top: 50px;
-        padding-right: 55px;
-        background: #f7f9ff;
+        margin-top: 50px;
+        
         li { 
           border-bottom: 1px dashed #e5e5e5;
           &:first-child { 
@@ -2003,13 +1981,12 @@ section{
 
 
       .news_tab_content {
-        //width: calc(100% - 142px); // 전체에서 메뉴 너비(200px) + gap(78px) 제외
+        width: calc(100% - 142px); // 전체에서 메뉴 너비(200px) + gap(78px) 제외
         //flex-shrink: 0; // 크기 축소 방지
         position: relative;
-        //padding-bottom: 62px;
-        //max-width: 980px;
+        padding-bottom: 62px;
+        max-width: 980px;
         min-height: 360px;
-        margin-right: 30px;
 
         // 반응형 처리
         @media screen and (max-width: 1200px) {
@@ -2020,39 +1997,11 @@ section{
         .news_controls {
           position: absolute;
           top: 95px;
-          right: -30px;
+          left: calc(100% + 24px);
           display: flex;
           gap: 8px;
           z-index: 4;
           flex-direction: column;
-
-          // 반응형 처리
-          // @media screen and (max-width: 1200px) {
-          //   left: calc(100% + 15px);
-          //   top: 80px;
-          // }
-
-          // @media screen and (max-width: 1080px) {
-          //   left: calc(100% + 10px);
-          //   top: 60px;
-            
-          //   a {
-          //     width: 50px;
-          //     height: 50px;
-          //   }
-          // }
-
-          // @media screen and (max-width: 960px) {
-          //   position: static;
-          //   flex-direction: row;
-          //   justify-content: center;
-          //   margin-top: 20px;
-            
-          //   a {
-          //     width: 45px;
-          //     height: 45px;
-          //   }
-          // }
 
           a {
             width: 60px;
@@ -2081,30 +2030,38 @@ section{
         .tab_panel {
           display: none;
           min-height: 280px; // 내용이 없어도 최소 높이 유지
-          background: #f7f9ff; padding: 60px 100px 60px 0;
-          border-radius: 0 100px 0 0;
 
           &.active {
             display: block;
           }
 
-          ul {
-            li a {
-              display: flex;
-              flex-direction: column;
-              width: 100%;
+          .swiper-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 24px;
+            height: 360px; // 2줄 높이 고정
+            
+            .swiper-slide {
+              width: calc(33% - 16px); // 한 줄에 3개, gap 고려
+              flex-shrink: 0;
               height: 170px;
-              border-radius: 20px;
-              background: #fff;
-              box-shadow: 8.9px 4.5px 21px 0 rgba(0, 0, 0, 0.16);
-              transition: all 0.3s ease;
-              padding: 33px 25px ;
+              
+              a {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                height: 100%;
+                border-radius: 20px;
+                background: #fff;
+                box-shadow: 8.9px 4.5px 21px 0 rgba(0, 0, 0, 0.16);
+                transition: all 0.3s ease;
+                padding: 33px 25px;
+              
+                &:hover {
+                  transform: translateY(-2px);
+                }
 
-              &:hover {
-                transform: translateY(-2px);
-              }
-
-              >div {
+                >div {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -2115,7 +2072,7 @@ section{
               .label {
                 width: 88px;
                 height: 30px;
-                line-height: 33px;
+                line-height: 31px;
                 text-align: center;
                 font-size: $fs-14;
                 color: #fff;
@@ -2150,26 +2107,26 @@ section{
                 text-overflow: ellipsis;
                 letter-spacing: -0.43px;
                 word-break: keep-all;
+                }
               }
-
             }
           }
 
           // 뉴스 슬라이더 스타일
           .news_slider {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px 24px;
+            // display: grid;
+            // grid-template-columns: repeat(3, 1fr);
+            // gap: 20px 24px;
             
-            li {
-              a {
-                width: 100%;
-                max-width: 290px;
-                height: 170px;
-                display: flex;
-                flex-direction: column;
-              }
-            }
+            // li {
+            //   a {
+            //     width: 100%;
+            //     max-width: 290px;
+            //     height: 170px;
+            //     display: flex;
+            //     flex-direction: column;
+            //   }
+            // }
 
             // 반응형 처리
             @media screen and (max-width: 1200px) {
@@ -2206,17 +2163,17 @@ section{
 
     .news_bottom {
       position: relative;
-      left: 50%;
-      margin-left: -334px;
-      padding: 310px 0 0 100px;
+      padding: 60px 65px 70px 111px;
       border-radius: 0 0  0 100px;
-      height: 500px;
-      margin-top: -310px;
+      height: 496px;
+      margin-top: -270px;
       z-index: 1;
-      width: 1300px;
-      min-width: 100%; // 최소 너비 보장
+      width: min(calc(100% - 493px), 100%);
+      min-width: 400px; // 최소 너비 보장
+      justify-content: flex-start;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
+      margin-left: auto;
       background: #0d1d5b url(../images/main/news_bg.png) no-repeat right center / cover;
 
       .container{
@@ -2225,13 +2182,13 @@ section{
           align-items: center;
           width: 100%;
           gap: 40px;
-          max-width: 853px;
+          max-width: 850px;
           margin: unset;
 
         a {
           width: 100%;
           max-width: 270px;
-          height: 90px;
+          height: 92.6px;
           display: flex;
           align-items: center;
           padding: 20px 30px;
@@ -2361,10 +2318,6 @@ section{
                 color: #183365;
               }
             }
-
-
-
-
           }
         }
 
@@ -2373,7 +2326,6 @@ section{
           padding-bottom: 0;
           min-height: auto;
           max-width: none;
-          padding : 0 20px 0;
 
 
           .news_controls {
@@ -2504,7 +2456,7 @@ section{
 
   /* 인증 섹션 */
   .certification {
-    padding-bottom: 100px;
+    padding-bottom: 60px;
     position: relative;
     overflow: hidden; // 흐르는 텍스트가 영역을 벗어나지 않도록
 
@@ -2513,7 +2465,7 @@ section{
       display: block;
       position: absolute;
       z-index: -2;
-      bottom: 70px;
+      bottom: 30px;
       right: 0;
       width: 49%;
       height: 603px;
@@ -2522,10 +2474,22 @@ section{
       background-image: linear-gradient(to top, #d8e1f1, #d5e3e4);
     }
   
+    &:after{
+      content: '';
+      display: block;
+      position: absolute;
+      z-index: -1;
+      bottom: 18px;
+      right: 0;
+      width: 284px;
+      height: 77px;
+      background:url(../images/main/certification_bg_logo.png) no-repeat right bottom/284px auto;
+    }
+  
     // 물 흐르는 텍스트 효과를 위한 별도 클래스
     .flowing-text-bg {
       position: absolute;
-      top: 115px;
+      top: 42px;
       left: 0;
       width: 1350px;
       height: 83px;
@@ -2539,7 +2503,7 @@ section{
     .container{
       display: flex; 
       justify-content: space-around;
-      gap: 100px;
+      gap: 50px;
     }
 
     .support{
@@ -2547,7 +2511,7 @@ section{
 
       .support_banner{ 
         background: #fff;
-        margin-bottom: 25px; 
+        margin-bottom: 34px; 
         padding: 30px 0;
         border: solid 1px #d6d6d6;
         border-radius: 30px;
@@ -2559,7 +2523,7 @@ section{
           align-items: center;
           justify-content: space-between;
           padding: 0 26px;
-          margin-bottom: 10px;
+          margin-bottom: 16px;
 
           .control{
             display: flex;
@@ -2589,6 +2553,7 @@ section{
             display: block;
           }
           
+        
           // .slick-track {
           //   display: flex;
           // }
@@ -2620,7 +2585,7 @@ section{
               border-radius: 17px;
             }
             b{
-              margin: 26px 0 10px;
+              margin: 26px 0 14px;
               color: #1a2a5c;
               font-size: $fs-17;
               font-family: $ff-sbaggro;
@@ -2646,7 +2611,7 @@ section{
 
       .support_search{
         display: flex; 
-        gap: 10px; 
+        gap: 17px; 
         flex-direction: column;
       
         ul{ 
@@ -2660,7 +2625,7 @@ section{
               display: flex; 
               flex-direction: column; 
               align-items: center; 
-              gap: 10px;
+              gap: 15px;
             
               span{
                 display: flex;
@@ -2694,24 +2659,14 @@ section{
       width: calc(50% - 30px);
       position: relative;
       z-index: 1;
-      &:after{
-        content: '';
-        display: block;
-        position: absolute;
-        z-index: -1;
-        bottom: -40px;
-        right: -190px;
-        width: 284px;
-        height: 77px;
-        background:url(../images/main/certification_bg_logo.png) no-repeat right bottom/284px auto;
-      }
+
     
       .service_cards{
         display: flex; 
         justify-content: space-between; 
         align-items: center;
         height: 252px; 
-        margin-bottom: 20px;
+        margin-bottom: 27px;
         background: #abd5ff;
         border-radius: 20px;
       
@@ -2763,13 +2718,13 @@ section{
       .application_service{ 
         border-radius: 20px; 
         padding: 29px 27px; 
-        margin-bottom: 25px;
+        margin-bottom: 30px;
         background: #d1e9ff url(../images/main/service_bg.png) no-repeat bottom -14px right / 160px auto;
       
         h3{
           font-size: $fs-28;
           position: relative;
-          margin-bottom: 10px;
+          margin-bottom: 20px;
           line-height: 1.2;
         }
       
@@ -2797,7 +2752,9 @@ section{
       }
 
       .certification_inquiry{
-        h3{margin-bottom: 15px;}
+        h3{
+          margin-bottom: 25px;
+        }
       
         > div{
           display: flex;
@@ -2892,21 +2849,33 @@ section{
               border: unset !important;
              // margin-left: -40px;
             }
-
             .swiper-slide {
+
               padding: 0 30px;
+
               border-left: 0;
+
             }
 
+
+
             // 조정현 수정 : 2025.08.03
+
             .support_item {
               flex: 0 0 50%;
+
               
+
               &:nth-child(even) {
+
                 border-left: 0;
+
                 padding-left: 30px;
+
                 margin-right: 0;
+
               }
+
 
               img {
                 width: 100%;
@@ -3119,21 +3088,33 @@ section{
             }
           }
         }
+             // 조정현 수정 : 2025.08.03
 
-        // 조정현 수정 : 2025.08.03
-        .support_banner {
-          .support_list {
-            .support_item {
-              flex: 0 0 20%;
+             .support_banner {
 
-              &:nth-child(even) {
-                border-left: 0;
-                padding-left: 15px;
-                margin-right: 0;
+              .support_list {
+    
+                .support_item {
+    
+                  flex: 0 0 20%;
+    
+    
+    
+                  &:nth-child(even) {
+    
+                    border-left: 0;
+    
+                    padding-left: 15px;
+    
+                    margin-right: 0;
+    
+                  }
+    
+                }
+    
               }
+    
             }
-          }
-        }
       }
      
     } 
@@ -3157,7 +3138,7 @@ section{
     &::before{
       content: '';
       display: block;
-      width: 100%;
+      width: min(calc(100% - 114px), 100%);
       min-width: 300px; // 최소 너비 보장
       height: 525px;
       background: #f6f6f6;
@@ -3172,7 +3153,7 @@ section{
      display: block;
      margin: 0 auto;
       h2 {
-        text-align: center; margin-bottom: 20px;
+        text-align: center;
       }
       h3 {
         margin-bottom: 20px;
@@ -3182,7 +3163,7 @@ section{
       display: flex;
       justify-content: center;
    
-      margin: 20px 0 40px;
+      margin: 40px 0;
       gap: 38px;
 
       .interview_wrap {
@@ -3359,7 +3340,7 @@ section{
       .video_box {
         display: flex;
         gap: 30px;
-        width: 570px;
+        width: 540px;
         height: 210px;
         background: #f6f6f6 ;
         position: relative;
@@ -3855,7 +3836,10 @@ section{
 }
 
 
+.main_navi {
+  // ... existing code ...
 
+}
 
 .fullpage-scroll section {
   height: 100vh;
